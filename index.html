@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - Irvane</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS animations -->
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet" />
+
+  <!-- Devicon for tech icons -->
+  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet" />
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Smooth horizontal scroll for languages */
+    .lang-scroll {
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    .lang-scroll::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
+    /* Card hover effect */
+    .card-3d {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .card-3d:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Input styles */
+    .input-style {
+      @apply w-full p-3 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition;
+    }
+
+    /* Language cards */
+    .lang-card {
+      min-width: 96px;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+      user-select: none;
+    }
+    .lang-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Footer background */
+    .footer-bg {
+      background-image: url('./assets/footer-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+    
+    .footer-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(59, 130, 246, 0.8));
+      z-index: 1;
+    }
+    
+    .footer-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 640px) {
+      .lang-card {
+        min-width: 80px;
+        padding: 1rem;
+      }
+      .lang-card i {
+        font-size: 2.5rem !important;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .projects-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Social icons hover effects */
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 selection:bg-blue-300 selection:text-white">
+
+<!-- Navbar -->
+<header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <h1 class="text-2xl font-bold text-blue-600">Portfolio</h1>
+    
+    <!-- Desktop Navigation -->
+    <nav class="space-x-6 font-semibold text-gray-700 hidden md:flex">
+      <a id="nav-home" href="#home" class="hover:text-blue-600 transition">Accueil</a>
+      <a id="nav-skills" href="#skills" class="hover:text-blue-600 transition">Compétences</a>
+      <a id="nav-projects" href="#projects" class="hover:text-blue-600 transition">Projets</a>
+      <a id="nav-contact" href="#contact" class="hover:text-blue-600 transition">Contacts</a>
+    </nav>
+    
+    <!-- Language Selector -->
+    <div class="hidden md:block">
+      <select id="lang-switcher" class="border p-2 rounded cursor-pointer text-sm">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="moore">🇧🇫 Mooré</option>
+        <option value="dioula">🇧🇫 Dioula</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
+      </select>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-64 h-full bg-white shadow-lg z-40 md:hidden">
+    <div class="p-4">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold text-blue-600">Menu</h2>
+        <button id="close-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <nav class="space-y-4">
+        <a id="nav-home-mobile" href="#home" class="block py-2 px-4 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Accueil</a>
+        <a id="nav-skills-mobile" href="#skills" class="block py-2 px-4 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Compétences</a>
+        <a id="nav-projects-mobile" href="#projects" class="block py-2 px-4 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Projets</a>
+        <a id="nav-contact-mobile" href="#contact" class="block py-2 px-4 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Contacts</a>
+      </nav>
+      
+      <div class="mt-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Langue</label>
+        <select id="lang-switcher-mobile" class="w-full border p-2 rounded cursor-pointer text-sm">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="moore">🇧🇫 Mooré</option>
+          <option value="dioula">🇧🇫 Dioula</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden md:hidden"></div>
+</header>
+
+<!-- Présentation -->
+<section id="home" class="pt-28 pb-16 max-w-7xl mx-auto px-6">
+  <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <div data-aos="fade-right" class="text-center lg:text-left">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight" id="desc">Salut, je suis Irvane, développeur web passionné.</h2>
+      <a id="btn-cv" href="./assets/cv.pdf" download class="inline-block bg-blue-600 text-white px-6 py-3 sm:px-7 sm:py-4 rounded-lg hover:bg-blue-500 transition font-semibold shadow-lg text-sm sm:text-base">📄 Télécharger mon CV</a>
+    </div>
+    <div class="flex justify-center" data-aos="fade-left">
+      <img src="./assets/photos.png" alt="Photo Irvane" class="rounded-full shadow-lg w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 object-cover select-none" />
+    </div>
+  </div>
+</section>
+
+<!-- Projets -->
+<section id="projects" class="bg-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12" id="projects-title" data-aos="fade-up">Mes Projets</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      <div class="card-3d bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="zoom-in" tabindex="0" role="button" aria-pressed="false" aria-label="Blog Personnel">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="Blog Personnel" class="w-full h-40 sm:h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">📝 Blog Personnel</h3>
+          <p class="text-gray-600 mb-4 text-sm">Un blog moderne pour partager des idées et tutoriels.</p>
+          <button class="btn-more bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500 transition w-full font-semibold text-sm" type="button">En savoir plus</button>
+        </div>
+      </div>
+
+      <div class="card-3d bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="zoom-in" data-aos-delay="100" tabindex="0" role="button" aria-pressed="false" aria-label="Site E-commerce">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Site E-commerce" class="w-full h-40 sm:h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">🛒 Site E-commerce</h3>
+          <p class="text-gray-600 mb-4 text-sm">Boutique en ligne responsive avec panier.</p>
+          <button class="btn-more bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500 transition w-full font-semibold text-sm" type="button">En savoir plus</button>
+        </div>
+      </div>
+
+      <div class="card-3d bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="zoom-in" data-aos-delay="200" tabindex="0" role="button" aria-pressed="false" aria-label="Chat en Temps Réel">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Chat en Temps Réel" class="w-full h-40 sm:h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">💬 Chat en Temps Réel</h3>
+          <p class="text-gray-600 mb-4 text-sm">Messagerie instantanée avec WebSocket.</p>
+          <button class="btn-more bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500 transition w-full font-semibold text-sm" type="button">En savoir plus</button>
+        </div>
+      </div>
+
+      <div class="card-3d bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="zoom-in" data-aos-delay="300" tabindex="0" role="button" aria-pressed="false" aria-label="Gestion de Tâches">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Gestion de Tâches" class="w-full h-40 sm:h-48 object-cover" />
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">📂 Gestion de Tâches</h3>
+          <p class="text-gray-600 mb-4 text-sm">Outil de productivité avec drag & drop.</p>
+          <button class="btn-more bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500 transition w-full font-semibold text-sm" type="button">En savoir plus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compétences -->
+<section id="skills" class="py-16 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12" id="skills-title" data-aos="fade-up">Langages & Outils</h2>
+
+    <div class="lang-scroll flex space-x-4 sm:space-x-6 px-4 pb-4" aria-label="Langages et outils informatiques" role="list">
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left">
+        <i class="devicon-html5-plain colored text-4xl sm:text-5xl" title="HTML5"></i>
+        <p class="mt-2 font-semibold text-sm">HTML5</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="100">
+        <i class="devicon-css3-plain colored text-4xl sm:text-5xl" title="CSS3"></i>
+        <p class="mt-2 font-semibold text-sm">CSS3</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="200">
+        <i class="devicon-javascript-plain colored text-4xl sm:text-5xl" title="JavaScript"></i>
+        <p class="mt-2 font-semibold text-sm">JavaScript</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="300">
+        <i class="devicon-python-plain colored text-4xl sm:text-5xl" title="Python"></i>
+        <p class="mt-2 font-semibold text-sm">Python</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="400">
+        <i class="devicon-php-plain colored text-4xl sm:text-5xl" title="PHP"></i>
+        <p class="mt-2 font-semibold text-sm">PHP</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="500">
+        <i class="devicon-react-original colored text-4xl sm:text-5xl" title="React"></i>
+        <p class="mt-2 font-semibold text-sm">React</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="600">
+        <i class="devicon-nodejs-plain colored text-4xl sm:text-5xl" title="Node.js"></i>
+        <p class="mt-2 font-semibold text-sm">Node.js</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="700">
+        <i class="devicon-mysql-plain colored text-4xl sm:text-5xl" title="MySQL"></i>
+        <p class="mt-2 font-semibold text-sm">MySQL</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="800">
+        <i class="devicon-git-plain colored text-4xl sm:text-5xl" title="Git"></i>
+        <p class="mt-2 font-semibold text-sm">Git</p>
+      </div>
+      <div class="lang-card flex-shrink-0" role="listitem" data-aos="flip-left" data-aos-delay="900">
+        <i class="devicon-docker-plain colored text-4xl sm:text-5xl" title="Docker"></i>
+        <p class="mt-2 font-semibold text-sm">Docker</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 id="contact-title" class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Contactez-moi</h2>
+
+    <form id="contact-form" class="max-w-lg mx-auto space-y-4" data-aos="fade-up">
+      <input id="input-name" type="text" placeholder="Votre nom" class="w-full p-3 border rounded">
+      <input id="input-email" type="email" placeholder="Votre email" class="w-full p-3 border rounded">
+      <textarea id="input-message" placeholder="Votre message" class="w-full p-3 border rounded"></textarea>
+      <button id="btn-send" type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-500 hover:scale-105 transition transform w-full font-bold shadow-lg">📨 Envoyer</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="wave-footer bg-blue-600 text-white select-none">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" class="w-full" aria-hidden="true" focusable="false">
+    <path fill="#2563eb" d="M0,32L48,37.3C96,43,192,53,288,74.7C384,96,480,128,576,122.7C672,117,768,75,864,69.3C960,64,1056,96,1152,112C1248,128,1344,128,1392,128L1440,128V0H0Z"></path>
+  </svg>
+  <div class="p-6 text-center">
+    <p id="footer-text" class="mb-4">Retrouvez-moi sur</p>
+    
+    <div class="flex justify-center space-x-4 sm:space-x-6 mb-8">
+      <a href="https://github.com" class="social-icon bg-white bg-opacity-20 backdrop-blur-sm text-white p-4 rounded-full hover:bg-opacity-30 transition-all duration-300" aria-label="Lien GitHub" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="github" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      </a>
+      <a href="https://wa.me/22654006853" class="social-icon bg-green-500 bg-opacity-80 backdrop-blur-sm text-white p-4 rounded-full hover:bg-opacity-100 transition-all duration-300" aria-label="Lien WhatsApp" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="message-circle" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      </a>
+      <a href="https://www.facebook.com" class="social-icon bg-blue-700 bg-opacity-80 backdrop-blur-sm text-white p-4 rounded-full hover:bg-opacity-100 transition-all duration-300" aria-label="Lien Facebook" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="facebook" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      </a>
+      <a href="https://www.linkedin.com" class="social-icon bg-blue-800 bg-opacity-80 backdrop-blur-sm text-white p-4 rounded-full hover:bg-opacity-100 transition-all duration-300" aria-label="Lien LinkedIn" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="linkedin" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      </a>
+      <a href="mailto:contact@irvane.dev" class="social-icon bg-red-500 bg-opacity-80 backdrop-blur-sm text-white p-4 rounded-full hover:bg-opacity-100 transition-all duration-300" aria-label="Lien Email" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="mail" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      </a>
+    </div>
+    
+    <p class="mt-8">&copy; 2025 Portfolio</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  // Initialize AOS animations
+  AOS.init({ 
+    duration: 1000, 
+    once: true,
+    easing: 'ease-in-out',
+    offset: 120
+  });
+
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  // Translations for 6 languages
+  const translations = {
+    fr: {
+      navHome: "Accueil",
+      navSkills: "Compétences",
+      navProjects: "Projets",
+      navContact: "Contacts",
+      desc: "Salut, je suis Irvane, développeur web passionné.",
+      btnCv: "📄 Télécharger mon CV",
+      btnMore: "En savoir plus",
+      contactTitle: "Contactez-moi",
+      send: "📨 Envoyer",
+      footerText: "Retrouvez-moi sur",
+      inputName: "Votre nom",
+      inputEmail: "Votre email",
+      inputMessage: "Votre message",
+      projectsTitle: "Mes Projets",
+      skillsTitle: "Langages & Outils",
+      project1Title: "📝 Blog Personnel",
+      project1Desc: "Un blog moderne pour partager des idées et tutoriels.",
+      project2Title: "🛒 Site E-commerce",
+      project2Desc: "Boutique en ligne responsive avec panier.",
+      project3Title: "💬 Chat en Temps Réel",
+      project3Desc: "Messagerie instantanée avec WebSocket.",
+      project4Title: "📂 Gestion de Tâches",
+      project4Desc: "Outil de productivité avec drag & drop."
+    },
+    en: {
+      navHome: "Home",
+      navSkills: "Skills",
+      navProjects: "Projects",
+      navContact: "Contact",
+      desc: "Hi, I'm Irvane, a passionate web developer.",
+      btnCv: "📄 Download my CV",
+      btnMore: "Learn more",
+      contactTitle: "Contact me",
+      send: "📨 Send",
+      footerText: "Find me on",
+      inputName: "Your name",
+      inputEmail: "Your email",
+      inputMessage: "Your message",
+      projectsTitle: "My Projects",
+      skillsTitle: "Languages & Tools",
+      project1Title: "📝 Personal Blog",
+      project1Desc: "A modern blog to share ideas and tutorials.",
+      project2Title: "🛒 E-commerce Site",
+      project2Desc: "Responsive online store with cart.",
+      project3Title: "💬 Real-time Chat",
+      project3Desc: "Instant messaging with WebSocket.",
+      project4Title: "📂 Task Manager",
+      project4Desc: "Productivity tool with drag & drop."
+    },
+    moore: {
+      navHome: "Tiigri",
+      navSkills: "Koomsga",
+      navProjects: "Zemsta",
+      navContact: "Barka",
+      desc: "N yida Irvane, bãnbamba laa booma.",
+      btnCv: "📄 N da wɛnɛ CV",
+      btnMore: "Zaabre tɛnga",
+      contactTitle: "Barka toogo",
+      send: "📨 N da",
+      footerText: "Yidaa ba wɛnɛ",
+      inputName: "N ba zãnga",
+      inputEmail: "N ba email",
+      inputMessage: "N ba yele",
+      projectsTitle: "N zemsta",
+      skillsTitle: "Koomsga & Sɛbga",
+      project1Title: "📝 N ka blog",
+      project1Desc: "Blog ka kɛrɛyɔrɔkɛ yele wɛnɛ.",
+      project2Title: "🛒 Kɔmɔsɛ ka site",
+      project2Desc: "Boutique en ligne yɛlɛma.",
+      project3Title: "💬 Yele kãnga",
+      project3Desc: "Messagerie instantanée.",
+      project4Title: "📂 Tãab yelema",
+      project4Desc: "Outil de productivité."
+    },
+    dioula: {
+      navHome: "Siran",
+      navSkills: "Taali",
+      navProjects: "Baro",
+      navContact: "Kan",
+      desc: "N to Irvane, web ka kɛrɛyɔrɔkɛ.",
+      btnCv: "📄 Ka CV jɔ",
+      btnMore: "Ka a la",
+      contactTitle: "Ka kan",
+      send: "📨 Tugu",
+      footerText: "Ka n ye",
+      inputName: "I ni ce",
+      inputEmail: "I ni email",
+      inputMessage: "I ni sigi",
+      projectsTitle: "N ka baro",
+      skillsTitle: "Taali & Bɛɛ",
+      project1Title: "📝 N ka blog",
+      project1Desc: "Blog ka kɛrɛyɔrɔkɛ.",
+      project2Title: "🛒 Kɔmɔsɛ ka site",
+      project2Desc: "Boutique en ligne.",
+      project3Title: "💬 Yele kãnga",
+      project3Desc: "Messagerie instantanée.",
+      project4Title: "📂 Tãab yelema",
+      project4Desc: "Outil de productivité."
+    },
+    es: {
+      navHome: "Inicio",
+      navSkills: "Habilidades",
+      navProjects: "Proyectos",
+      navContact: "Contacto",
+      desc: "Hola, soy Irvane, un desarrollador web apasionado.",
+      btnCv: "📄 Descargar mi CV",
+      btnMore: "Saber más",
+      contactTitle: "Contáctame",
+      send: "📨 Enviar",
+      footerText: "Encuéntrame en",
+      inputName: "Tu nombre",
+      inputEmail: "Tu correo",
+      inputMessage: "Tu mensaje",
+      projectsTitle: "Mis Proyectos",
+      skillsTitle: "Lenguajes y Herramientas",
+      project1Title: "📝 Blog Personal",
+      project1Desc: "Un blog moderno para compartir ideas y tutoriales.",
+      project2Title: "🛒 Sitio E-commerce",
+      project2Desc: "Tienda en línea responsive con carrito.",
+      project3Title: "💬 Chat en Tiempo Real",
+      project3Desc: "Mensajería instantánea con WebSocket.",
+      project4Title: "📂 Gestor de Tareas",
+      project4Desc: "Herramienta de productividad con arrastrar y soltar."
+    },
+    de: {
+      navHome: "Startseite",
+      navSkills: "Fähigkeiten",
+      navProjects: "Projekte",
+      navContact: "Kontakt",
+      desc: "Hallo, ich bin Irvane, ein leidenschaftlicher Webentwickler.",
+      btnCv: "📄 Meinen Lebenslauf herunterladen",
+      btnMore: "Mehr erfahren",
+      contactTitle: "Kontaktieren Sie mich",
+      send: "📨 Senden",
+      footerText: "Finde mich auf",
+      inputName: "Dein Name",
+      inputEmail: "Deine E-Mail",
+      inputMessage: "Deine Nachricht",
+      projectsTitle: "Meine Projekte",
+      skillsTitle: "Sprachen & Werkzeuge",
+      project1Title: "📝 Persönlicher Blog",
+      project1Desc: "Ein moderner Blog zum Teilen von Ideen und Tutorials.",
+      project2Title: "🛒 E-Commerce-Website",
+      project2Desc: "Reaktionsfähiger Online-Shop mit Warenkorb.",
+      project3Title: "💬 Echtzeit-Chat",
+      project3Desc: "Sofortnachrichten mit WebSocket.",
+      project4Title: "📂 Aufgabenverwaltung",
+      project4Desc: "Produktivitätstool mit Drag & Drop."
+    }
+  };
+
+  // Mobile menu functionality
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const closeMenuBtn = document.getElementById("close-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+
+  function openMobileMenu() {
+    mobileMenu.classList.add("open");
+    mobileMenuOverlay.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove("open");
+    mobileMenuOverlay.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  mobileMenuBtn.addEventListener("click", openMobileMenu);
+  closeMenuBtn.addEventListener("click", closeMobileMenu);
+  mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+
+  // Close mobile menu when clicking on navigation links
+  document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(link => {
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  // Language switcher functionality
+  const langSwitcher = document.getElementById("lang-switcher");
+  const langSwitcherMobile = document.getElementById("lang-switcher-mobile");
+
+  function updateTexts(lang) {
+    // Navbar
+    document.getElementById("nav-home").textContent = translations[lang].navHome;
+    document.getElementById("nav-skills").textContent = translations[lang].navSkills;
+    document.getElementById("nav-projects").textContent = translations[lang].navProjects;
+    document.getElementById("nav-contact").textContent = translations[lang].navContact;
+
+    // Mobile navbar
+    document.getElementById("nav-home-mobile").textContent = translations[lang].navHome;
+    document.getElementById("nav-skills-mobile").textContent = translations[lang].navSkills;
+    document.getElementById("nav-projects-mobile").textContent = translations[lang].navProjects;
+    document.getElementById("nav-contact-mobile").textContent = translations[lang].navContact;
+
+    // Présentation
+    document.getElementById("desc").textContent = translations[lang].desc;
+    document.getElementById("btn-cv").textContent = translations[lang].btnCv;
+
+    // Sections titles
+    document.getElementById("projects-title").textContent = translations[lang].projectsTitle;
+    document.getElementById("skills-title").textContent = translations[lang].skillsTitle;
+    document.getElementById("contact-title").textContent = translations[lang].contactTitle;
+
+    // Project cards
+    const projectCards = document.querySelectorAll('.card-3d');
+    if (projectCards.length >= 4) {
+      projectCards[0].querySelector('h3').textContent = translations[lang].project1Title;
+      projectCards[0].querySelector('p').textContent = translations[lang].project1Desc;
+      projectCards[1].querySelector('h3').textContent = translations[lang].project2Title;
+      projectCards[1].querySelector('p').textContent = translations[lang].project2Desc;
+      projectCards[2].querySelector('h3').textContent = translations[lang].project3Title;
+      projectCards[2].querySelector('p').textContent = translations[lang].project3Desc;
+      projectCards[3].querySelector('h3').textContent = translations[lang].project4Title;
+      projectCards[3].querySelector('p').textContent = translations[lang].project4Desc;
+    }
+
+    // Projets buttons
+    document.querySelectorAll(".btn-more").forEach(btn => btn.textContent = translations[lang].btnMore);
+
+    // Contact
+    document.getElementById("btn-send").textContent = translations[lang].send;
+    document.getElementById("input-name").placeholder = translations[lang].inputName;
+    document.getElementById("input-email").placeholder = translations[lang].inputEmail;
+    document.getElementById("input-message").placeholder = translations[lang].inputMessage;
+
+    // Footer
+    document.getElementById("footer-text").textContent = translations[lang].footerText;
+  }
+
+  // Load saved language or default to French
+  const savedLang = localStorage.getItem("lang") || "fr";
+  langSwitcher.value = savedLang;
+  langSwitcherMobile.value = savedLang;
+  updateTexts(savedLang);
+
+  // Language change handlers
+  function handleLanguageChange(lang) {
+    localStorage.setItem("lang", lang);
+    updateTexts(lang);
+    // Sync both selectors
+    langSwitcher.value = lang;
+    langSwitcherMobile.value = lang;
+  }
+
+  langSwitcher.addEventListener("change", e => handleLanguageChange(e.target.value));
+  langSwitcherMobile.addEventListener("change", e => handleLanguageChange(e.target.value));
+
+  // Project buttons interaction
+  document.querySelectorAll(".btn-more").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const lang = localStorage.getItem("lang") || "fr";
+      const message = {
+        fr: "Merci de votre intérêt ! Plus d'infos bientôt.",
+        en: "Thank you for your interest! More info coming soon.",
+        moore: "Barka toogo ! Yele kãnga yaa la wɛnɛ.",
+        dioula: "I ni ce ! A bɛ kɛnɛ wa.",
+        es: "¡Gracias por tu interés! Más información pronto.",
+        de: "Vielen Dank für Ihr Interesse! Weitere Informationen folgen."
+      }[lang];
+      alert(message);
+    });
+  });
+
+  // Contact form handling
+  const form = document.getElementById("contact-form");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    
+    const name = form["input-name"].value.trim();
+    const email = form["input-email"].value.trim();
+    const message = form["input-message"].value.trim();
+    
+    if (name === "" || email === "" || message === "") {
+      const lang = localStorage.getItem("lang") || "fr";
+      const alertMessage = {
+        fr: "Veuillez remplir tous les champs.",
+        en: "Please fill in all fields.",
+        moore: "Yaa sɛb n da zãnga yɛla.",
+        dioula: "Aw ye olu fili.",
+        es: "Por favor complete todos los campos.",
+        de: "Bitte füllen Sie alle Felder aus."
+      }[lang];
+      alert(alertMessage);
+      return;
+    }
+    
+    // Simulate form submission
+    const lang = localStorage.getItem("lang") || "fr";
+    const successMessage = {
+      fr: "Message envoyé avec succès ! Merci de votre contact.",
+      en: "Message sent successfully! Thank you for contacting.",
+      moore: "Yele n da toogo ! Barka toogo.",
+      dioula: "Sigi tugura ! I ni ce.",
+      es: "¡Mensaje enviado con éxito! Gracias por contactar.",
+      de: "Nachricht erfolgreich gesendet! Vielen Dank für Ihre Kontaktaufnahme."
+    }[lang];
+    alert(successMessage);
+    form.reset();
+  });
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Add active class to navigation links when scrolling
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav a, #mobile-menu a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      
+      if (pageYOffset >= (sectionTop - 100)) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('text-blue-600');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('text-blue-600');
+      }
+    });
+  });
+
+  // Initialize with first section active
+  navLinks.forEach(link => {
+    if (link.getAttribute('href') === '#home') {
+      link.classList.add('text-blue-600');
+    }
+  });
+</script>
+</body>
+</html>
